@@ -104,18 +104,27 @@ h1 {
   line-height: 1.75;
 
   color: #e6e6e6;
+
+  text-align: left;
+
+  width: 340px;
 }
 
 .status-block p {
   margin: 0;
+  white-space: pre;
 }
 
 .status-block span {
   color: #ffd400;
+
+  display: inline-block;
+  width: 110px;
 }
 
 .enter {
   margin-top: 28px;
+  margin-left: 180px;
 
   background: transparent;
   border: 1px solid rgba(255, 212, 0, 0.9);

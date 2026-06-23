@@ -75,18 +75,20 @@ export default function App() {
         </h1>
 
         <div className="status-block">
-          <p>
-            <span>Established:</span> By accident.
-          </p>
-          <p>
-            <span>Mission:</span> Unknown.
-          </p>
-          <p>
-            <span>Status:</span> Still Processing...
-          </p>
+  <p>
+    <span>Established</span> : By accident.
+  </p>
 
-          <button className="enter">[ ENTER ]</button>
-        </div>
+  <p>
+    <span>Mission</span> : Unknown.
+  </p>
+
+  <p>
+    <span>Status</span> : Still Processing...
+  </p>
+
+  <button className="enter">[ ENTER ]</button>
+</div>
 
         <div className="corner-note">
           <div>Established by accident.</div>

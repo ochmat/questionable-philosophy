@@ -1,0 +1,192 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  background: #030405;
+  color: #e8eef2;
+  font-family: "Courier New", monospace;
+}
+
+.screen {
+  position: relative;
+
+  width: 100vw;
+  height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow: hidden;
+}
+
+.screen::before,
+.screen::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+
+  width: 1px;
+
+  background: rgba(255, 255, 255, 0.14);
+
+  pointer-events: none;
+}
+
+.screen::before {
+  left: calc(50% - min(610px, 53vw));
+}
+
+.screen::after {
+  left: calc(50% + min(610px, 53vw));
+}
+
+.terminal {
+  position: relative;
+
+  width: min(1100px, 95vw);
+  height: min(760px, 92vh);
+
+  padding: 38px 44px;
+
+  border: 1px solid rgba(255, 255, 255, 0.18);
+
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    radial-gradient(circle at 70% 20%, rgba(255, 212, 0, 0.055), transparent 34%),
+    #060708;
+
+  background-size: 100% 4px, auto, auto;
+
+  overflow: hidden;
+}
+
+.top-meta {
+  display: flex;
+  justify-content: flex-start;
+
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+
+  color: rgba(255, 212, 0, 0.75);
+}
+
+h1 {
+  margin: 88px 0 0 42px;
+
+  font-size: clamp(2.7rem, 8vw, 6.2rem);
+  line-height: 0.82;
+
+  letter-spacing: -0.055em;
+  font-weight: 700;
+
+  color: #f5f5f5;
+
+  text-shadow:
+    2px 0 #ff3b3b,
+    -2px 0 #00d4ff;
+}
+
+.status-block {
+  margin: 44px 0 0 250px;
+
+  font-size: 0.95rem;
+  line-height: 1.75;
+
+  color: #e6e6e6;
+}
+
+.status-block p {
+  margin: 0;
+}
+
+.status-block span {
+  color: #ffd400;
+}
+
+.enter {
+  margin-top: 28px;
+
+  background: transparent;
+  border: 1px solid rgba(255, 212, 0, 0.9);
+
+  color: #ffd400;
+
+  padding: 10px 24px;
+
+  font: inherit;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+
+  cursor: pointer;
+}
+
+.enter:hover {
+  background: #ffd400;
+  color: #060708;
+}
+
+.corner-note {
+  position: absolute;
+
+  right: 30px;
+  bottom: 25px;
+
+  color: rgba(240, 240, 240, 0.55);
+
+  font-size: 0.85rem;
+  line-height: 1.45;
+
+  text-align: left;
+}
+
+.duck {
+  position: absolute;
+
+  font-size: 1.6rem;
+
+  user-select: none;
+  pointer-events: none;
+
+  transform: translate(-50%, -50%) rotate(-12deg);
+
+  opacity: 0.95;
+}
+
+.scanline {
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255, 255, 255, 0.045),
+    transparent
+  );
+
+  height: 90px;
+
+  animation: scan 7s linear infinite;
+}
+
+@keyframes scan {
+  from {
+    transform: translateY(-120px);
+  }
+
+  to {
+    transform: translateY(900px);
+  }
+}

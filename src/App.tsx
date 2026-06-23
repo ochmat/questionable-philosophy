@@ -17,14 +17,13 @@ function getRandomDuckPosition(previous?: DuckPosition): DuckPosition {
     y: 80 + Math.random() * (TERMINAL_HEIGHT - 160),
   };
 
-  if (!previous) {
-    return next;
-  }
+  if (!previous) return next;
 
   let attempts = 0;
 
   while (
-    Math.hypot(next.x - previous.x, next.y - previous.y) < MIN_TELEPORT_DISTANCE &&
+    Math.hypot(next.x - previous.x, next.y - previous.y) <
+      MIN_TELEPORT_DISTANCE &&
     attempts < 30
   ) {
     next = {
@@ -39,7 +38,10 @@ function getRandomDuckPosition(previous?: DuckPosition): DuckPosition {
 }
 
 export default function App() {
-  const [duck, setDuck] = useState<DuckPosition>(() => getRandomDuckPosition());
+  const [duck, setDuck] = useState<DuckPosition>(() =>
+    getRandomDuckPosition()
+  );
+  const [showComingSoon, setShowComingSoon] = useState(false);
 
   const handleMouseMove = useCallback(
     (event: React.MouseEvent<HTMLElement>) => {
@@ -75,20 +77,22 @@ export default function App() {
         </h1>
 
         <div className="status-block">
-  <p>
-    <span>Established</span> : By accident.
-  </p>
+          <p>
+            <span>Established</span> : By accident.
+          </p>
 
-  <p>
-    <span>Mission</span> : Unknown.
-  </p>
+          <p>
+            <span>Mission</span> : Unknown.
+          </p>
 
-  <p>
-    <span>Status</span> : Still Processing...
-  </p>
+          <p>
+            <span>Status</span> : Still Processing...
+          </p>
 
-  <button className="enter">[ ENTER ]</button>
-</div>
+          <button className="enter" onClick={() => setShowComingSoon(true)}>
+            [ ENTER ]
+          </button>
+        </div>
 
         <div className="corner-note">
           <div>Established by accident.</div>
@@ -103,6 +107,40 @@ export default function App() {
         >
           🐤
         </div>
+
+        {showComingSoon && (
+          <div className="overlay" onClick={() => setShowComingSoon(false)}>
+            <div
+              className="overlay-content"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <div className="overlay-title">COMING SOON</div>
+
+              <div className="overlay-text">
+  <p>Current progress:</p>
+  <p>Insufficiently understood.</p>
+
+  <br />
+
+  <p>Status:</p>
+  <p>Still Processing...</p>
+
+  <br />
+
+  <p>Please check again later.</p>
+
+  <br />
+</div>
+
+              <button
+                className="close-btn"
+                onClick={() => setShowComingSoon(false)}
+              >
+                [ RETURN ]
+              </button>
+            </div>
+          </div>
+        )}
       </section>
     </main>
   );
